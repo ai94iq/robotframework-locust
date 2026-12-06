@@ -20,7 +20,8 @@ def _paced_class(interval: str) -> type:
 
 def test_a_slow_task_waits_only_the_rest_of_the_interval(monkeypatch: pytest.MonkeyPatch) -> None:
     clock = iter([100.0, 100.0, 103.0, 103.0])
-    monkeypatch.setattr(wait_module, "perf_counter", lambda: next(clock))
+    clock_name = "perf_counter" if hasattr(wait_module, "perf_counter") else "time"
+    monkeypatch.setattr(wait_module, clock_name, lambda: next(clock))
     paced = _paced_class("10s")
     user = SimpleNamespace(_cp_last_run=0.0, _cp_last_wait_time=0.0)
     paced.wait_time(user)

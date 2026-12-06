@@ -1,6 +1,6 @@
 # Plan: support Locust 2.48.0
 
-Status: plan only. No library code changed. Last verified Locust version in the repo: 2.47.0 (`uv.lock` line 1116). Pin today: `locust>=2.30,<3` (`pyproject.toml` line 15).
+Status: done except the pin decision. No library code changed; tests, lock and CHANGELOG updated. Last verified Locust version in the repo: 2.47.0 (`uv.lock` line 1116). Pin today: `locust>=2.30,<3` (`pyproject.toml` line 15).
 
 ## Result of the check
 
@@ -63,6 +63,15 @@ Source for every PR: https://github.com/locustio/locust/releases/tag/2.48.0 (rel
 1. Raise the floor from 2.30 to 2.48? Keeping 2.30 means the percentile clamp and UTF-8 CSV fixes are absent for some users, and the 2.30 to 2.46 range has not been run. Best case of raising: one tested range. Cost: users on older Locust must upgrade. Lean (Recommended): keep `>=2.30,<3`, test in CI on 2.30 and 2.48, add a skip marker to the percentile test below 2.48.
 2. Should the percentile clamp test be version gated, or assert only the new behavior?
 3. Releases between 2.47.0 and 2.48.0: none found; the lock shows 2.47.0 dated 2026-10-21 and 2.48.0 dated 2026-12-02. Releases between 2.30 and 2.47 were not read.
+
+## Results of the run
+
+- Full suite (`pytest tests`, Studio typing test ignored): green on locust 2.30.0, 2.47.0 and 2.48.0. `tests/e2e_distributed`: 6 passed, 1 skipped on 2.30.0 and 2.48.0.
+- `tests/test_pacing.py` patched a clock that 2.30 lacks; it now patches whichever of `perf_counter` or `time` exists. `tests/test_stats_rows.py` read a zero failure rate on 2.48 because both timestamps matched; it now sets a 10 s window.
+- Dependency delta 2.47.0 to 2.48.0 (PyPI metadata): adds `certifi>=2026.10.19` and `urllib3>=2.8.0`; every other floor is unchanged.
+- `RequestStatsAdditionError` was removed by PR #3586 (chore: remove unused code), which is in the 2.48.0 release list; the library does not import it.
+- Smoke run on 2.48.0 against a local server: 112 requests, 0 failures, UTF-8 CSV with a non-ASCII request name, HTML report written.
+- New tests in `tests/test_locust_upgrade.py`; the percentile and task-control tests skip below 2.48.
 
 ## Not researched
 
