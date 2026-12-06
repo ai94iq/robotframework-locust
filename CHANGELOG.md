@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.0.0 (2026-12-06)
+
 - Breaking: requires Locust 2.48.0 or newer (was 2.30).
 - Tested with Locust 2.48.0.
 - Changed: a Studio Build tab run is now a Robot suite run. Studio writes the tasks to a suite with two stop rules, the failure breaker and Export Report, so the run gets the same checks, Stop, Robot log and Locust report as an opened suite. New Save as suite button.
