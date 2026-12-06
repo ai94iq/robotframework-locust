@@ -2296,7 +2296,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "greenlet", specifier = ">=3.0" },
-    { name = "locust", specifier = ">=2.30,<3" },
+    { name = "locust", specifier = ">=2.48.0,<3" },
     { name = "pyqtgraph", marker = "extra == 'studio'", specifier = ">=0.13" },
     { name = "pyside6", marker = "extra == 'studio'", specifier = ">=6.8" },
     { name = "robotframework", specifier = ">=7.5" },

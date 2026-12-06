@@ -80,3 +80,7 @@ Source for every PR: https://github.com/locustio/locust/releases/tag/2.48.0 (rel
 - Dependency versions of 2.47.0 for the exact dependency delta.
 - Releases 2.30 to 2.46.
 - `tests/e2e_distributed` and the Studio tests (PySide6) on 2.48.0.
+
+## Pin decision
+
+The floor is raised to `locust>=2.48.0,<3` (owner, 2026-12-06). 2.48.0 closes the percentile, CSV and task-control gaps; 2.47.0 made `/stop` and `/stats/reset` POST-only, which the library never calls. Full suite green on 2.48.0.

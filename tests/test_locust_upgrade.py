@@ -3,16 +3,12 @@
 from pathlib import Path
 from typing import Any
 
-import locust
 import pytest
 from locust.env import Environment
 from locust.exception import RescheduleTask, StopUser
 
 from LocustLibrary import users
 from LocustLibrary.reporting import write_csv_report
-
-LOCUST_VERSION = tuple(int(part) for part in locust.__version__.split(".")[:2])
-needs_248 = pytest.mark.skipif(LOCUST_VERSION < (2, 48), reason="behavior added in Locust 2.48")
 
 
 def _environment_with_runner() -> Environment:
@@ -21,7 +17,6 @@ def _environment_with_runner() -> Environment:
     return env
 
 
-@needs_248
 def test_percentile_stays_below_max() -> None:
     env = _environment_with_runner()
     env.stats.log_request("GET", "/slow", 1999, 1)
@@ -29,7 +24,6 @@ def test_percentile_stays_below_max() -> None:
     assert total.get_response_time_percentile(0.95) <= total.max_response_time
 
 
-@needs_248
 @pytest.mark.parametrize("control", [StopUser, RescheduleTask])
 def test_task_control_is_not_a_failure(control: type[Exception], monkeypatch: Any) -> None:
     env = _environment_with_runner()

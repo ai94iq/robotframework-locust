@@ -25,7 +25,7 @@ and `rflocust-k6` turns a k6 script into a Robot project.
 
 ## Install
 
-Requires Python 3.11 or newer. Robot Framework 7.5 or newer and Locust (2.30
+Requires Python 3.11 or newer. Robot Framework 7.5 or newer and Locust (2.48
 or newer, below 3) install with the library.
 
 ```

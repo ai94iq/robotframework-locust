@@ -14,7 +14,7 @@ authors = [{ name = "Abdulwahab Isam", email = "abdoi94.iq@gmail.com" }]
 dependencies = [
     "robotframework>=7.5",
     "robotframework-pythonlibcore>=4.6.0",
-    "locust>=2.30,<3",
+    "locust>=2.48.0,<3",
     "greenlet>=3.0",
 ]
 classifiers = [
